@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif-accent: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-martian), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --paper: #f2eee5;
+  --paper-2: #e9e4d8;
+  --card: #fbf9f4;
+  --ink: #121210;
+  --ink-2: #4a4841;
+  --muted: #8a867c;
+  --line: rgba(18, 18, 16, 0.14);
+  --cobalt: #1d2bff;
+  --cobalt-soft: #dfe2ff;
+  --tang: #ff5a1f;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    linear-gradient(to right, rgba(18, 18, 16, 0.043) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 16, 0.043) 1px, transparent 1px);
+  background-size: 88px 88px;
+  overflow-x: hidden;
+}
+
+/* Subtle analog paper grain matching reference */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.36'/%3E%3C/svg%3E");
+}
+
+/* Condensed heavy grotesk matching reference display headlines */
+.font-display-condensed {
+  font-family: var(--font-bricolage), "Arial Narrow", ui-sans-serif, sans-serif;
+  font-weight: 800;
+  font-variation-settings: "wdth" 75, "opsz" 48;
+  font-stretch: 75%;
+  letter-spacing: -0.03em;
+}
+
+.font-serif-cobalt {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cobalt);
+}
+
+.font-mono-hud {
+  font-family: var(--font-martian), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Reference section eyebrow with terracotta square dot */
+.eyebrow-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.eyebrow-tag::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 2px;
+  background-color: var(--tang);
+  flex-shrink: 0;
+}
+
+/* Editorial card surface & inset paper highlight */
+.paper-card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 24px 48px -32px rgba(18, 18, 16, 0.25);
+}
+
+/* Periwinkle dotted cover pane for project mockups */
+.dot-cover {
+  background-color: var(--cobalt-soft);
+  background-image: radial-gradient(rgba(29, 43, 255, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Outline marquee text */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.8px var(--ink);
+}
+
+.outline-numeral {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(18, 18, 16, 0.25);
+}
+
+/* Beveled white architectural keycap tile */
+.keycap-tile {
+  background: linear-gradient(180deg, #fcfaf5 0%, #efebe0 100%);
+  border: 1px solid rgba(18, 18, 16, 0.14);
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    0 6px 0 #d5cfc1,
+    0 12px 24px -10px rgba(18, 18, 16, 0.28);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
