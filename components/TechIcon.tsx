@@ -30,6 +30,7 @@ import {
   SiPlotly,
   SiSqlite,
   SiGooglegemini,
+  SiExpo,
 } from "react-icons/si";
 import { FaJava, FaFileExcel } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
@@ -44,6 +45,9 @@ import {
   AudioLines,
   PenTool,
   SearchCode,
+  BarChart3,
+  Globe,
+  HardDrive,
 } from "lucide-react";
 
 interface TechIconProps {
@@ -101,6 +105,14 @@ export function TechIcon({ iconKey, className = "h-5 w-5" }: TechIconProps) {
       return <Css3Mark className={`${className} text-[#1d4ed8]`} />;
     case "react":
       return <SiReact className={`${className} text-[#0284c7]`} />;
+    case "expo":
+      return <SiExpo className={`${className} text-[#121210]`} />;
+    case "recharts":
+      return <BarChart3 className={`${className} text-[#1d2bff]`} />;
+    case "rest":
+      return <Globe className={`${className} text-[#0284c7]`} />;
+    case "asyncstorage":
+      return <HardDrive className={`${className} text-[#ff5a1f]`} />;
     case "nextjs":
       return <SiNextdotjs className={`${className} text-[#121210]`} />;
     case "tailwind":

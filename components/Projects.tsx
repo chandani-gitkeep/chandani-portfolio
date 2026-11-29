@@ -104,7 +104,7 @@ export function Projects() {
               </em>
             </h2>
             <p className="mt-4 max-w-xs text-[15px] leading-[1.55] text-[#4a4841]">
-              Selected software projects—verified REST API integrations, Java/Spring Boot backends, and frontend work in progress.
+              Selected software projects across Generative AI, full-stack web &amp; mobile applications, data visualization dashboards, API integration, and Java backend systems.
             </p>
             <a
               href={personalInfo.social.github}
@@ -187,13 +187,19 @@ export function Projects() {
                 </div>
 
                 {/* Right Details Pane */}
-                <div className="flex min-w-0 flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+                <div className="flex min-w-0 flex-col justify-between p-6 sm:p-7 lg:col-span-6">
                   <div>
-                    <p className="font-mono-hud text-[10px] font-medium uppercase tracking-[0.08em] text-[#1d2bff]">
-                      {project.status} · {project.techStack.slice(0, 4).join(" · ")}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-mono-hud text-[10px] font-medium uppercase tracking-[0.08em] text-[#1d2bff]">
+                        {project.category}
+                      </span>
+                      <span className="text-[#8a867c]" aria-hidden="true">·</span>
+                      <span className="font-mono-hud text-[10px] font-medium uppercase tracking-[0.08em] text-[#ff5a1f]">
+                        {project.status}
+                      </span>
+                    </div>
 
-                    <h3 className="mt-2 font-display-condensed text-[1.95rem] uppercase leading-[0.9] text-[#121210] sm:text-[2.35rem]">
+                    <h3 className="mt-2 font-display-condensed text-[1.95rem] uppercase leading-[0.9] text-[#121210] sm:text-[2.25rem]">
                       {project.name}
                     </h3>
 
@@ -319,7 +325,7 @@ export function Projects() {
               </button>
 
               <span className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1d2bff]">
-                PROJECT {selectedProject.index} · {selectedProject.status}
+                PROJECT {selectedProject.index} · {selectedProject.category} · {selectedProject.status}
               </span>
 
               <h3
@@ -335,26 +341,20 @@ export function Projects() {
                 </p>
               )}
 
-              <p className="mt-3 text-[15px] leading-[1.6] text-[#4a4841]">
-                {selectedProject.longDescription}
-              </p>
+              <div className="mt-4">
+                <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#121210]">
+                  PROJECT OVERVIEW
+                </p>
+                <p className="mt-1.5 text-[15px] leading-[1.6] text-[#4a4841]">
+                  {selectedProject.longDescription}
+                </p>
+              </div>
 
               {selectedProject.contextNote && (
                 <p className="font-mono-hud mt-3 rounded-xl border border-[#1d2bff]/25 bg-[#dfe2ff]/45 px-3.5 py-2 text-[11px] text-[#121210]">
                   {selectedProject.contextNote}
                 </p>
               )}
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {selectedProject.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono-hud rounded-full border border-[#121210]/14 bg-[#f2eee5]/80 px-2.5 py-0.5 text-[10px] text-[#121210]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
 
               {selectedProject.screenshot && (
                 <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-xl border border-[#121210]/15">
@@ -368,11 +368,31 @@ export function Projects() {
                 </div>
               )}
 
-              <div className="mt-6">
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#121210]/12 bg-[#f2eee5]/65 p-4">
+                  <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1d2bff]">
+                    PROBLEM STATEMENT
+                  </p>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#4a4841]">
+                    {selectedProject.problemStatement}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#121210]/12 bg-[#f2eee5]/65 p-4">
+                  <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1d2bff]">
+                    IMPLEMENTED SOLUTION
+                  </p>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#4a4841]">
+                    {selectedProject.implementedSolution}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-5">
                 <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#121210]">
-                  IMPLEMENTED FEATURES
+                  KEY FEATURES
                 </p>
-                <ul className="mt-2.5 space-y-1.5">
+                <ul className="mt-2 space-y-1.5">
                   {selectedProject.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-[#4a4841]">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1d2bff]" />
@@ -383,11 +403,11 @@ export function Projects() {
               </div>
 
               {selectedProject.plannedFeatures && selectedProject.plannedFeatures.length > 0 && (
-                <div className="mt-5">
+                <div className="mt-4">
                   <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#ff5a1f]">
-                    PLANNED FUNCTIONALITY
+                    IN-PROGRESS / PLANNED ROADMAP
                   </p>
-                  <ul className="mt-2.5 space-y-1.5">
+                  <ul className="mt-2 space-y-1.5">
                     {selectedProject.plannedFeatures.map((f) => (
                       <li key={f} className="flex items-start gap-2 text-sm text-[#4a4841]">
                         <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#ff5a1f]" />
@@ -397,6 +417,39 @@ export function Projects() {
                   </ul>
                 </div>
               )}
+
+              <div className="mt-5">
+                <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#121210]">
+                  TECHNOLOGY STACK
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {selectedProject.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono-hud rounded-full border border-[#121210]/14 bg-[#f2eee5]/80 px-2.5 py-0.5 text-[10px] text-[#121210]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {selectedProject.plannedStack?.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono-hud rounded-full border border-dashed border-[#ff5a1f]/50 bg-[#ff5a1f]/10 px-2.5 py-0.5 text-[10px] text-[#121210]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#121210]">
+                  MY CONTRIBUTION
+                </p>
+                <p className="mt-1.5 text-[14px] leading-[1.58] text-[#4a4841]">
+                  {selectedProject.contribution}
+                </p>
+              </div>
 
               {selectedProject.availabilityNote && (
                 <p className="mt-5 rounded-xl border border-[#121210]/14 bg-[#f2eee5] px-4 py-3 text-xs text-[#4a4841]">
