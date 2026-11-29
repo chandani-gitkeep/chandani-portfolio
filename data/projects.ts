@@ -14,16 +14,18 @@ export interface ProjectItem {
   contribution: string;
   contextNote?: string;
   techStack: string[];
-  plannedStack?: string[];
   features: string[];
-  plannedFeatures?: string[];
   githubUrl?: string;
   liveDemoUrl?: string;
-  demoLabel?: string;
+  watchDemoUrl?: string;
   screenshot?: {
     src: string;
     alt: string;
   };
+  additionalScreenshots?: {
+    src: string;
+    alt: string;
+  }[];
   availabilityNote?: string;
   accent: "teal" | "purple" | "blue" | "amber";
 }
@@ -39,32 +41,38 @@ export const projects: ProjectItem[] = [
     shortDescription:
       "Transforms static educational question images and audio narration into explainer videos with narration-synchronized handwritten annotations and math rendering.",
     longDescription:
-      "An AI-powered educational video generation system that converts static question images and instructor audio narration into dynamic explainer lessons. It analyzes question layout and speech timing to draw synchronized highlights, handwritten strokes, mathematical notation, and diagrams onto an HTML5 Canvas and exports an MP4 lesson video.",
+      "An AI-powered educational video generation application deployed on Cloudflare Workers (Annotation Planner) that converts static question images and instructor audio narration into dynamic explainer lessons. It analyzes question layout and speech timing to plan and render synchronized highlights, handwritten strokes, mathematical notation, and diagrams onto an HTML5 Canvas with MP4 export.",
     problemStatement:
       "Recording step-by-step explainer videos manually requires instructors to coordinate screen drawing, highlighting, and timing for every question, slowing down large-scale lesson production.",
     implementedSolution:
-      "Built an automated multimodal pipeline combining Whisper speech-to-text timestamps with Google Gemini annotation planning so underlines, circles, handwritten callouts, and rendered math formulas appear cleanly on Canvas in sync with the narration.",
+      "Built and deployed an automated multimodal pipeline combining Whisper speech-to-text timestamps with Google Gemini annotation planning so underlines, circles, handwritten callouts, and rendered math formulas appear cleanly on Canvas in sync with narration.",
     contribution:
-      "Developed the Canvas-based handwriting/annotation renderer, narration timeline synchronization, spatial overlap-avoidance placement, and Gemini annotation schema integration during Innovation Labs.",
+      "Developed the Canvas-based handwriting/annotation renderer, narration timeline synchronization, JSON plan loader, spatial overlap-avoidance placement, and Cloudflare Workers deployment during Innovation Labs.",
     contextNote:
       "Developed as part of Innovation Labs at Physics Wallah Institute of Innovation.",
     techStack: ["React", "TypeScript", "Gemini API", "Whisper", "Canvas API"],
     features: [
+      "Upload question image and lesson audio or reload reusable annotation-plan JSON",
       "AI-generated annotation planning driven by question image context",
       "Word-level audio transcription and timestamps via Whisper",
-      "Narration-synchronized handwritten highlights, underlines, and diagrams",
-      "Mathematical expression rendering and overlap-free placement",
+      "Narration-synchronized handwritten highlights, math notation, and overlap-free placement",
       "Client-side HTML5 Canvas rendering pipeline with MP4 video export",
     ],
-    liveDemoUrl:
+    liveDemoUrl: "https://boardscribe-ai.chandani-tech25.workers.dev/",
+    watchDemoUrl:
       "https://drive.google.com/file/d/1TMECUINjq8fIBl4_-dVSP_NBvwjcjS1U/view?usp=sharing",
-    demoLabel: "Demo Video",
     screenshot: {
-      src: "/images/automated-annotation-system.jpg",
-      alt: "Automated Annotation System video frame showing narration-synchronized highlights and annotations over a question",
+      src: "/images/automated-annotation-system-live.png",
+      alt: "Automated Annotation System deployed Annotation Planner live interface on Cloudflare Workers",
     },
+    additionalScreenshots: [
+      {
+        src: "/images/automated-annotation-system.jpg",
+        alt: "Rendered lesson video frame showing narration-synchronized highlights and annotations over a math question",
+      },
+    ],
     availabilityNote:
-      "Built at PW Innovation Labs; source repository is internal while the recorded 1080p lesson output is linked via Demo Video.",
+      "Live web app deployed on Cloudflare Workers alongside the recorded 1080p annotated lesson walkthrough; source repository is private.",
     accent: "blue",
   },
   {
@@ -186,42 +194,8 @@ export const projects: ProjectItem[] = [
     accent: "purple",
   },
   {
-    id: "student-attendance-tracker",
-    index: "05",
-    name: "Student Attendance Tracker",
-    category: "Java Application Development",
-    subtitle: "Layered Maven, Hibernate & MySQL Architecture",
-    status: "In Development",
-    shortDescription:
-      "Java backend project initialized with Maven, Hibernate ORM 7, MySQL Connector/J, and layered Controller, Service, DAO, and Model packages.",
-    longDescription:
-      "A Java backend project structured around classic enterprise layering—Controller, Service, DAO interfaces/implementations, domain Models, and database connection utilities—configured via Maven with Hibernate ORM 7.4.9.Final and MySQL Connector/J 9.4.0 for attendance persistence.",
-    problemStatement:
-      "Paper attendance sheets and ad-hoc spreadsheets make batch-wide attendance queries, student mapping, and percentage summaries slow and inconsistent.",
-    implementedSolution:
-      "Configured a Maven project (`pom.xml`) integrating Hibernate ORM and MySQL Connector/J, and organized clear architectural packages (`controller`, `dao`, `model`, `util`) alongside starter skeleton classes ready for entity and DAO logic.",
-    contribution:
-      "Set up the Maven build specification, Hibernate/MySQL dependencies, and multi-layer Java package structure (Controllers, DAO interfaces/impls, Models, DBConnection).",
-    techStack: ["Java", "Maven", "Hibernate ORM", "MySQL"],
-    plannedStack: ["JPA Entities", "JUnit"],
-    features: [
-      "Maven configuration with Hibernate ORM 7.4.9.Final and MySQL Connector/J 9.4.0",
-      "Clean package separation for Controller, Service, DAO, Model, and DBConnection",
-      "Skeleton classes defined for Student, AttendanceRecord, AttendanceStatus, and AttendanceSummary",
-    ],
-    plannedFeatures: [
-      "Complete Hibernate entity mappings and MySQL SessionFactory configuration",
-      "DAO query implementations for daily marking and percentage summaries",
-      "Unit tests covering DAO and service attendance rules",
-    ],
-    githubUrl: "https://github.com/chandanitech25-tech/Student_Attendance_Tracker",
-    availabilityNote:
-      "Active backend learning repository on GitHub; currently contains the Maven/Hibernate/MySQL setup and skeleton classes with no live web deployment.",
-    accent: "amber",
-  },
-  {
     id: "github-user-explorer",
-    index: "06",
+    index: "05",
     name: "GitHub User Explorer",
     category: "Web Development & API Integration",
     subtitle: "GitHub REST API Profile & Repository Search",
@@ -250,38 +224,5 @@ export const projects: ProjectItem[] = [
       alt: "GitHub User Explorer live deployment showing developer profile card and public repositories",
     },
     accent: "teal",
-  },
-  {
-    id: "ecommerce-app",
-    index: "07",
-    name: "E-commerce Application",
-    category: "Modern Web Development",
-    subtitle: "Next.js, React & Tailwind CSS Storefront Foundation",
-    status: "In Development",
-    shortDescription:
-      "Modern frontend codebase initialized with Next.js 16, React 19, TypeScript, and Tailwind CSS v4 as a clean foundation for a responsive storefront.",
-    longDescription:
-      "A Next.js App Router repository configured with React 19, TypeScript 5, ESLint, and Tailwind CSS v4. Currently houses the verified starter application shell while product catalog, filtering, and cart modules are queued for incremental development.",
-    problemStatement:
-      "Building a modern scalable storefront requires a strongly typed React App Router baseline with optimized fonts, linting, and utility-first responsive styling in place from the start.",
-    implementedSolution:
-      "Set up the Next.js 16.4 App Router project with RootLayout, Geist typography, TypeScript configuration, ESLint rules, and Tailwind CSS v4 pipeline.",
-    contribution:
-      "Initialized and configured the Next.js 16, React 19, TypeScript, and Tailwind CSS v4 repository baseline to support upcoming storefront modules.",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    plannedStack: ["Product Catalog", "Cart State"],
-    features: [
-      "Next.js 16.4 App Router setup with RootLayout and Geist fonts",
-      "TypeScript 5, React 19.3, and ESLint configuration for scalable UI modules",
-      "Tailwind CSS v4 styling setup ready for responsive storefront layouts",
-    ],
-    plannedFeatures: [
-      "Responsive product catalog grid and category filters",
-      "Product detail routes and interactive shopping cart state",
-    ],
-    githubUrl: "https://github.com/chandanitech25-tech/ecommerce-app",
-    availabilityNote:
-      "Currently in early repository scaffold stage (`create-next-app` baseline); no public live deployment URL is published in the repository yet.",
-    accent: "purple",
   },
 ];

@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Clock, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
 import { projects, type ProjectItem } from "@/data/projects";
 import { personalInfo } from "@/data/profile";
 
@@ -104,7 +104,7 @@ export function Projects() {
               </em>
             </h2>
             <p className="mt-4 max-w-xs text-[15px] leading-[1.55] text-[#4a4841]">
-              Selected software projects across Generative AI, full-stack web &amp; mobile applications, data visualization dashboards, API integration, and Java backend systems.
+              Selected completed software projects across Generative AI, RAG support automation, cross-platform apps, data visualization, and REST APIs.
             </p>
             <a
               href={personalInfo.social.github}
@@ -222,18 +222,10 @@ export function Projects() {
                           {tech}
                         </span>
                       ))}
-                      {project.plannedStack?.map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono-hud rounded-full border border-dashed border-[#ff5a1f]/50 bg-[#ff5a1f]/10 px-2.5 py-0.5 text-[10px] text-[#121210]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
                     </div>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-5 border-t border-[#121210]/12 pt-4">
+                  <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#121210]/12 pt-4">
                     {project.liveDemoUrl && (
                       <a
                         href={project.liveDemoUrl}
@@ -241,7 +233,19 @@ export function Projects() {
                         rel="noopener noreferrer"
                         className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
                       >
-                        <span>{project.demoLabel ?? "Live Demo"}</span>
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {project.watchDemoUrl && (
+                      <a
+                        href={project.watchDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
+                      >
+                        <span>Watch Demo</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
@@ -256,12 +260,6 @@ export function Projects() {
                         <span>GitHub Repo</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
-                    )}
-
-                    {!project.githubUrl && !project.liveDemoUrl && (
-                      <span className="font-mono-hud text-[10px] uppercase tracking-[0.06em] text-[#8a867c]">
-                        Links pending publication
-                      </span>
                     )}
 
                     <button
@@ -402,21 +400,30 @@ export function Projects() {
                 </ul>
               </div>
 
-              {selectedProject.plannedFeatures && selectedProject.plannedFeatures.length > 0 && (
-                <div className="mt-4">
-                  <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#ff5a1f]">
-                    IN-PROGRESS / PLANNED ROADMAP
-                  </p>
-                  <ul className="mt-2 space-y-1.5">
-                    {selectedProject.plannedFeatures.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-[#4a4841]">
-                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#ff5a1f]" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {selectedProject.additionalScreenshots &&
+                selectedProject.additionalScreenshots.length > 0 && (
+                  <div className="mt-4">
+                    <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#121210]">
+                      OUTPUT PREVIEW
+                    </p>
+                    <div className="mt-2 grid gap-3">
+                      {selectedProject.additionalScreenshots.map((shot) => (
+                        <div
+                          key={shot.src}
+                          className="relative aspect-[16/9] overflow-hidden rounded-xl border border-[#121210]/15 bg-[#121210]"
+                        >
+                          <Image
+                            src={shot.src}
+                            alt={shot.alt}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 620px"
+                            className="object-cover object-center"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
               <div className="mt-5">
                 <p className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#121210]">
@@ -427,14 +434,6 @@ export function Projects() {
                     <span
                       key={tech}
                       className="font-mono-hud rounded-full border border-[#121210]/14 bg-[#f2eee5]/80 px-2.5 py-0.5 text-[10px] text-[#121210]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {selectedProject.plannedStack?.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono-hud rounded-full border border-dashed border-[#ff5a1f]/50 bg-[#ff5a1f]/10 px-2.5 py-0.5 text-[10px] text-[#121210]"
                     >
                       {tech}
                     </span>
@@ -457,19 +456,10 @@ export function Projects() {
                 </p>
               )}
 
-              {(selectedProject.githubUrl || selectedProject.liveDemoUrl) && (
+              {(selectedProject.githubUrl ||
+                selectedProject.liveDemoUrl ||
+                selectedProject.watchDemoUrl) && (
                 <div className="mt-6 flex flex-wrap gap-5 border-t border-[#121210]/12 pt-5">
-                  {selectedProject.githubUrl && (
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] hover:border-[#1d2bff] hover:text-[#1d2bff]"
-                    >
-                      <span>View Repository</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
                   {selectedProject.liveDemoUrl && (
                     <a
                       href={selectedProject.liveDemoUrl}
@@ -477,7 +467,29 @@ export function Projects() {
                       rel="noopener noreferrer"
                       className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#1d2bff]"
                     >
-                      <span>{selectedProject.demoLabel ? `Open ${selectedProject.demoLabel}` : "Open Live Demo"}</span>
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {selectedProject.watchDemoUrl && (
+                    <a
+                      href={selectedProject.watchDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] hover:border-[#1d2bff] hover:text-[#1d2bff]"
+                    >
+                      <span>Watch Demo</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] hover:border-[#1d2bff] hover:text-[#1d2bff]"
+                    >
+                      <span>GitHub Repo</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}

@@ -50,7 +50,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Tailwind CSS", role: "USED IN PROJECTS · STYLING", status: "Used in Projects", iconKey: "tailwind" },
       { name: "Recharts & Framer Motion", role: "USED IN PROJECTS · DASHBOARD", status: "Used in Projects", iconKey: "recharts" },
       { name: "Canvas API", role: "USED IN PROJECTS · GRAPHICS", status: "Used in Projects", iconKey: "canvas" },
-      { name: "Next.js", role: "IN DEVELOPMENT · E-COMMERCE", status: "Learning", iconKey: "nextjs" },
+      { name: "Next.js", role: "CURRENTLY LEARNING · PORTFOLIO", status: "Learning", iconKey: "nextjs" },
     ],
   },
   {
