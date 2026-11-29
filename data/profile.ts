@@ -103,8 +103,8 @@ export const currentlyExploring = [
 
 export const contactContent = {
   eyebrow: "05 / THE CORE",
-  headingPrefix: "LET'S BUILD SOMETHING",
-  headingAccent: "meaningful.",
+  headingPrefix: "GOT SOMETHING TO BUILD?",
+  headingAccent: "Let's create it.",
   description:
     "Open to software development internship opportunities, collaborative student projects, and open-source learning.",
   fallbackNotice:

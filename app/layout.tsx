@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Martian_Mono } from "next/font/google";
 import "./globals.css";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -79,7 +80,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen antialiased selection:bg-[#1d2bff]/15 selection:text-[#1d2bff]">
         <div className="grain-overlay" aria-hidden="true" />
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

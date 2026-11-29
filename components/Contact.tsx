@@ -1,12 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownToLine, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import { contactContent, personalInfo } from "@/data/profile";
+import { WebGLErrorBoundary, useWebGLSupport } from "./WebGLErrorBoundary";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ContactPedestal3D = dynamic(() => import("./three/ContactPedestal3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1d2bff] border-t-transparent" />
+    </div>
+  ),
+});
 
 interface FormErrors {
   name?: string;
@@ -14,8 +28,31 @@ interface FormErrors {
   message?: string;
 }
 
+function StaticContactPedestalFallback() {
+  return (
+    <div className="relative mx-auto flex flex-col items-center">
+      <div className="relative z-10 -mb-10 aspect-[896/1200] w-[230px] sm:w-[290px] lg:w-[320px]">
+        <Image
+          src={personalInfo.avatar.src}
+          alt={personalInfo.avatar.alt}
+          fill
+          sizes="(max-width: 640px) 230px, (max-width: 1024px) 290px, 320px"
+          className="object-contain drop-shadow-[0_18px_28px_rgba(18,18,16,0.16)]"
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className="h-16 w-[280px] rounded-[50%] border-[3px] border-[#1d2bff] bg-[#fbf9f4] shadow-[0_14px_0_#d8d2c3,0_26px_45px_-16px_rgba(18,18,16,0.28)] sm:w-[340px]"
+      />
+    </div>
+  );
+}
+
 export function Contact() {
-  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const contactProgressRef = useRef(0);
+  const webglSupported = useWebGLSupport();
+
   const [copied, setCopied] = useState(false);
   const [cmdInput, setCmdInput] = useState("");
   const [termOutput, setTermOutput] = useState<string[]>([
@@ -30,6 +67,23 @@ export function Contact() {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [handoffNotice, setHandoffNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !sectionRef.current) return;
+
+    const st = ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: "top bottom",
+      end: "center center",
+      scrub: true,
+      onUpdate: (self) => {
+        contactProgressRef.current = self.progress;
+      },
+    });
+
+    return () => st.kill();
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -87,27 +141,20 @@ export function Contact() {
     const mailBody = encodeURIComponent(
       `Hi Chandani,\n\n${message.trim()}\n\n---\nFrom: ${name.trim()} (${email.trim()})`
     );
-    setHandoffNotice(
-      `Opening your email app addressed to ${personalInfo.email}.`
-    );
+    setHandoffNotice(`Opening your email app addressed to ${personalInfo.email}.`);
     window.location.href = `mailto:${personalInfo.email}?subject=${mailSubject}&body=${mailBody}`;
   };
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="relative pt-16 pb-16 sm:pt-24 sm:pb-20"
+      className="relative z-[3] flex min-h-[92svh] items-center pt-16 pb-16 sm:pt-20 sm:pb-20"
       style={{ paddingInline: "var(--pad)" }}
     >
       <div className="mx-auto grid w-full max-w-[1360px] items-center gap-12 lg:grid-cols-12">
         {/* Left Column: Headline, Interactive Terminal & Pill Links */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.45 }}
-          className="lg:col-span-7"
-        >
+        <div className="min-w-0 lg:col-span-7">
           <span className="eyebrow-tag">{contactContent.eyebrow}</span>
 
           <h2 className="mt-4 font-display-condensed text-[clamp(2.3rem,5.4vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
@@ -121,7 +168,7 @@ export function Contact() {
             {contactContent.description}
           </p>
 
-          {/* Interactive Dark Terminal Window matching reference */}
+          {/* Interactive Dark Terminal Window */}
           <div className="mt-7 max-w-[36rem] overflow-hidden rounded-2xl bg-[#121210] text-[#f2eee5] shadow-[0_36px_65px_-30px_rgba(18,18,16,0.58)]">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
               <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -182,7 +229,7 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Architectural Pill Buttons (GitHub, LinkedIn, Email, Resume) */}
+          {/* Architectural Pill Buttons */}
           <div className="mt-6 flex max-w-[40rem] flex-col gap-3 sm:flex-row">
             <a
               href={personalInfo.social.github}
@@ -190,7 +237,7 @@ export function Contact() {
               rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-between gap-2 rounded-full border-[1.5px] border-[#121210] bg-[#fbf9f4] px-4 py-3 text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
             >
-              <span className="flex min-w-0 items-center gap-2 font-mono-hud text-[11px] font-semibold uppercase tracking-[0.05em] whitespace-nowrap">
+              <span className="flex min-w-0 items-center gap-2 whitespace-nowrap font-mono-hud text-[11px] font-semibold uppercase tracking-[0.05em]">
                 <SiGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>GITHUB</span>
                 <span className="truncate font-normal lowercase text-[#8a867c]">
@@ -206,7 +253,7 @@ export function Contact() {
               rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-between gap-2 rounded-full border-[1.5px] border-[#121210] bg-[#fbf9f4] px-4 py-3 text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
             >
-              <span className="flex min-w-0 items-center gap-2 font-mono-hud text-[11px] font-semibold uppercase tracking-[0.05em] whitespace-nowrap">
+              <span className="flex min-w-0 items-center gap-2 whitespace-nowrap font-mono-hud text-[11px] font-semibold uppercase tracking-[0.05em]">
                 <FaLinkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>LINKEDIN</span>
                 <span className="truncate font-normal lowercase text-[#8a867c]">
@@ -217,7 +264,7 @@ export function Contact() {
             </a>
           </div>
 
-          {/* Secondary Utility Pills: Email Me, Message Form Toggle, View & Download Resume */}
+          {/* Secondary Utility Links */}
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <a
               href={personalInfo.social.email}
@@ -255,7 +302,6 @@ export function Contact() {
             </a>
           </div>
 
-          {/* Optional Validated Mailto Form */}
           {showEmailForm && (
             <form
               onSubmit={handleFormSubmit}
@@ -313,32 +359,23 @@ export function Contact() {
               </button>
             </form>
           )}
-        </motion.div>
+        </div>
 
-        {/* Right Column: Character on Cobalt-Rimmed Circular Pedestal */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5 }}
-          className="relative mx-auto flex flex-col items-center lg:col-span-5"
-        >
-          <div className="relative z-10 -mb-10 aspect-[896/1200] w-[230px] sm:w-[290px] lg:w-[320px]">
-            <Image
-              src={personalInfo.avatar.src}
-              alt={personalInfo.avatar.alt}
-              fill
-              sizes="(max-width: 640px) 230px, (max-width: 1024px) 290px, 320px"
-              className="object-contain drop-shadow-[0_18px_28px_rgba(18,18,16,0.16)]"
-            />
+        {/* Right Column: Genuine 3D Circular Pedestal + Character */}
+        <div className="min-w-0 lg:col-span-5">
+          <div className="hidden h-[82vh] w-[110%] -ml-[5%] lg:block">
+            {webglSupported ? (
+              <WebGLErrorBoundary fallback={<StaticContactPedestalFallback />}>
+                <ContactPedestal3D scrollProgressRef={contactProgressRef} />
+              </WebGLErrorBoundary>
+            ) : (
+              <StaticContactPedestalFallback />
+            )}
           </div>
-
-          {/* Circular Cream Pedestal with Cobalt Rim */}
-          <div
-            aria-hidden="true"
-            className="h-16 w-[280px] rounded-[50%] border-[3px] border-[#1d2bff] bg-[#fbf9f4] shadow-[0_14px_0_#d8d2c3,0_26px_45px_-16px_rgba(18,18,16,0.28)] sm:w-[340px]"
-          />
-        </motion.div>
+          <div className="lg:hidden">
+            <StaticContactPedestalFallback />
+          </div>
+        </div>
       </div>
     </section>
   );

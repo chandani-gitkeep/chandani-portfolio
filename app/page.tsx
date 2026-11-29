@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
+import { SceneBackdrop } from "@/components/SceneBackdrop";
+import { HeroAndAboutStage } from "@/components/HeroAndAboutStage";
 import { TechStack } from "@/components/TechStack";
 import { Journey } from "@/components/Journey";
 import { Projects } from "@/components/Projects";
@@ -18,11 +18,11 @@ export default function Home() {
         Skip to content
       </a>
 
+      <SceneBackdrop />
       <Navbar />
 
       <main id="main-content">
-        <Hero />
-        <About />
+        <HeroAndAboutStage />
         <TechStack />
         <Journey />
         <Projects />

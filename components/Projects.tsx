@@ -1,15 +1,21 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Clock, X } from "lucide-react";
 import { projects, type ProjectItem } from "@/data/projects";
 import { personalInfo } from "@/data/profile";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const marqueeWords = ["LEARN", "BUILD", "CONTRIBUTE", "GROW"];
 
 export function Projects() {
+  const workSectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -21,8 +27,45 @@ export function Projects() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !workSectionRef.current || !trackRef.current) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      const track = trackRef.current;
+      const section = workSectionRef.current;
+      if (!track || !section) return;
+
+      const getScrollDist = () =>
+        Math.max(0, track.scrollWidth - window.innerWidth + 72);
+
+      const tween = gsap.to(track, {
+        x: () => -getScrollDist(),
+        ease: "none",
+        scrollTrigger: {
+          id: "work-pin",
+          trigger: section,
+          start: "top top",
+          end: () => `+=${Math.max(1200, getScrollDist())}`,
+          pin: true,
+          scrub: 0.75,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="work" className="relative overflow-x-clip pb-20 sm:pb-28">
+    <div className="relative z-[3]">
       {/* Architectural Outline Marquee Strip */}
       <div className="overflow-hidden border-y border-[#121210]/14 bg-[#f2eee5]/60 py-5">
         <div className="animate-marquee items-center gap-8">
@@ -40,54 +83,58 @@ export function Projects() {
         </div>
       </div>
 
-      {/* Main Selected Work Container */}
-      <div className="mx-auto w-full max-w-[1360px] pt-20 sm:pt-24" style={{ paddingInline: "var(--pad)" }}>
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
+      {/* Pinned Horizontal Work Showcase on Desktop (>=1024px), Vertical on Mobile */}
+      <section
+        ref={workSectionRef}
+        id="work"
+        className="relative overflow-hidden py-16 lg:flex lg:h-[100svh] lg:items-center lg:py-0"
+      >
+        <div
+          ref={trackRef}
+          className="flex flex-col gap-10 lg:w-max lg:flex-row lg:items-center lg:gap-12"
+          style={{ paddingInline: "var(--pad)" }}
+        >
+          {/* Opening Editorial Panel */}
+          <div className="shrink-0 lg:w-[380px] lg:pr-6">
             <span className="eyebrow-tag">04 / DEPLOYMENTS</span>
-            <h2 className="mt-4 font-display-condensed text-[clamp(2.4rem,5.5vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
+            <h2 className="mt-4 font-display-condensed text-[clamp(2.5rem,5vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
               THINGS I&apos;VE{" "}
-              <em className="font-serif-cobalt lowercase">
-                built
+              <em className="font-serif-cobalt block lowercase">
+                built.
               </em>
             </h2>
+            <p className="mt-4 max-w-xs text-[15px] leading-[1.55] text-[#4a4841]">
+              Selected software projects—verified REST API integrations, Java/Spring Boot backends, and frontend work in progress.
+            </p>
+            <a
+              href={personalInfo.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono-hud mt-6 inline-flex items-center gap-1.5 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
+            >
+              <span>More Projects on GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
-          <a
-            href={personalInfo.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono-hud inline-flex items-center gap-1.5 self-start border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff] sm:self-auto"
-          >
-            <span>More Projects on GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
-
-        {/* Reference-Styled Split-Pane Project Cards */}
-        <div className="mt-14 space-y-12">
-          {projects.map((project, idx) => (
-            <motion.article
+          {/* Horizontal Project Cards */}
+          {projects.map((project) => (
+            <article
               key={project.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: idx * 0.05 }}
-              className="relative pt-6"
+              className="relative w-full shrink-0 pt-6 lg:w-[min(62rem,72vw)]"
             >
-              {/* Giant Outlined Index Numeral Behind Top-Right */}
+              {/* Outlined Numeral Behind Top-Right */}
               <span
                 aria-hidden="true"
-                className="font-display-condensed outline-numeral pointer-events-none absolute right-4 -top-2 z-0 select-none text-[5.5rem] leading-none sm:right-8 sm:text-[7.5rem]"
+                className="font-display-condensed outline-numeral pointer-events-none absolute right-4 -top-2 z-0 select-none text-[5.2rem] leading-none sm:right-8 sm:text-[7rem]"
               >
                 {project.index}
               </span>
 
-              <div className="paper-card relative z-10 grid overflow-hidden rounded-[1.5rem] lg:grid-cols-12">
-                {/* Left Periwinkle Dot-Grid Cover Pane */}
-                <div className="dot-cover flex min-w-0 items-center justify-center p-5 sm:p-9 lg:col-span-6">
+              <div className="paper-card relative z-10 grid overflow-hidden rounded-[1.5rem] lg:h-[min(29rem,62vh)] lg:grid-cols-12">
+                {/* Left Periwinkle Dotted Cover Pane */}
+                <div className="dot-cover flex min-w-0 items-center justify-center p-5 sm:p-8 lg:col-span-6">
                   <div className="w-full min-w-0 overflow-hidden rounded-xl border-[1.5px] border-[#121210] bg-[#fbf9f4] shadow-[8px_8px_0_#1d2bff] sm:shadow-[10px_10px_0_#1d2bff]">
-                    {/* Browser Chrome Bar */}
                     <div className="flex items-center justify-between border-b border-[#121210]/15 bg-[#f2eee5] px-3 py-2">
                       <div className="flex items-center gap-1.5" aria-hidden="true">
                         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5a1f]" />
@@ -105,17 +152,17 @@ export function Projects() {
                           src={project.screenshot.src}
                           alt={project.screenshot.alt}
                           fill
-                          sizes="(max-width: 1024px) 100vw, 560px"
+                          sizes="(max-width: 1024px) 100vw, 520px"
                           className="object-cover object-top"
                         />
                       </div>
                     ) : (
-                      <div className="flex aspect-[16/10] flex-col justify-between bg-[#fbf9f4] p-5 sm:p-6">
-                        <div className="flex items-center justify-between">
+                      <div className="flex aspect-[16/10] flex-col justify-between bg-[#fbf9f4] p-5">
+                        <div className="flex items-center justify-between gap-2">
                           <span className="font-mono-hud text-[10px] font-medium uppercase tracking-[0.07em] text-[#1d2bff]">
                             {project.status}
                           </span>
-                          <span className="font-mono-hud text-[10px] text-[#8a867c]">
+                          <span className="font-mono-hud truncate text-[10px] text-[#8a867c]">
                             {project.techStack.slice(0, 3).join(" · ")}
                           </span>
                         </div>
@@ -140,22 +187,21 @@ export function Projects() {
                 </div>
 
                 {/* Right Details Pane */}
-                <div className="flex min-w-0 flex-col justify-between p-6 sm:p-9 lg:col-span-6">
+                <div className="flex min-w-0 flex-col justify-between p-6 sm:p-8 lg:col-span-6">
                   <div>
                     <p className="font-mono-hud text-[10px] font-medium uppercase tracking-[0.08em] text-[#1d2bff]">
                       {project.status} · {project.techStack.slice(0, 4).join(" · ")}
                     </p>
 
-                    <h3 className="mt-2.5 font-display-condensed text-[2rem] uppercase leading-[0.9] text-[#121210] sm:text-[2.45rem]">
+                    <h3 className="mt-2 font-display-condensed text-[1.95rem] uppercase leading-[0.9] text-[#121210] sm:text-[2.35rem]">
                       {project.name}
                     </h3>
 
-                    <p className="mt-3.5 text-[15px] leading-[1.58] text-[#4a4841]">
+                    <p className="mt-3 text-[15px] leading-[1.55] text-[#4a4841]">
                       {project.shortDescription}
                     </p>
 
-                    {/* Compact Tech Pills */}
-                    <div className="mt-5 flex flex-wrap gap-1.5">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
@@ -175,8 +221,7 @@ export function Projects() {
                     </div>
                   </div>
 
-                  {/* Links Footer */}
-                  <div className="mt-7 flex flex-wrap items-center gap-5 border-t border-[#121210]/12 pt-5">
+                  <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-[#121210]/12 pt-4">
                     {project.liveDemoUrl && (
                       <a
                         href={project.liveDemoUrl}
@@ -217,10 +262,26 @@ export function Projects() {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
+
+          {/* End Cap CTA on Desktop */}
+          <div className="hidden shrink-0 lg:flex lg:w-[260px] lg:flex-col lg:items-start lg:justify-center lg:pl-4">
+            <span className="font-mono-hud text-[10px] uppercase tracking-[0.08em] text-[#8a867c]">
+              MORE REPOSITORIES
+            </span>
+            <a
+              href={personalInfo.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 font-display-condensed text-3xl uppercase leading-tight text-[#121210] transition hover:text-[#1d2bff]"
+            >
+              EXPLORE ALL ON{" "}
+              <em className="font-serif-cobalt block lowercase">github ↗</em>
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Project Details Modal */}
       <AnimatePresence>
@@ -344,6 +405,6 @@ export function Projects() {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </div>
   );
 }

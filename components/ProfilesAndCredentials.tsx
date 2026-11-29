@@ -23,38 +23,35 @@ export function ProfilesAndCredentials() {
   return (
     <section
       id="profiles-credentials"
-      className="relative py-16 sm:py-24"
+      className="relative z-[3] py-14 sm:py-20"
       style={{ paddingInline: "var(--pad)" }}
     >
-      <div className="mx-auto grid w-full max-w-[1360px] gap-14 lg:grid-cols-12">
-        {/* Coding Profiles Column */}
+      <div className="mx-auto grid w-full max-w-[1360px] gap-10 lg:grid-cols-12">
+        {/* Compact Coding Profiles Column */}
         <div className="min-w-0 lg:col-span-6">
           <span className="eyebrow-tag">04B / CODING PROFILES</span>
-          <h2 className="mt-4 font-display-condensed text-[clamp(2rem,4.2vw,3.3rem)] uppercase leading-[0.9] text-[#121210]">
+          <h2 className="mt-3 font-display-condensed text-[clamp(1.9rem,3.6vw,2.8rem)] uppercase leading-[0.9] text-[#121210]">
             PRACTICE &amp;{" "}
             <em className="font-serif-cobalt lowercase">profiles</em>
           </h2>
-          <p className="mt-3 max-w-md text-[15px] leading-[1.55] text-[#4a4841]">
-            Public coding accounts where I write projects and practice Data Structures and Algorithms.
-          </p>
 
-          <div className="paper-card mt-7 divide-y divide-[#121210]/14 overflow-hidden rounded-[1.2rem]">
+          <div className="paper-card mt-5 divide-y divide-[#121210]/14 overflow-hidden rounded-[1.2rem]">
             {codingProfiles.map((profile) => (
               <a
                 key={profile.id}
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#ff5a1f]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d2bff]"
+                className="group flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#ff5a1f]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d2bff]"
               >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <TechIcon iconKey={profile.iconKey} className="h-5 w-5 shrink-0" />
+                <div className="flex min-w-0 items-center gap-3">
+                  <TechIcon iconKey={profile.iconKey} className="h-4.5 w-4.5 shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-[15px] font-bold text-[#121210] group-hover:text-[#1d2bff]">
+                    <p className="text-[14px] font-bold text-[#121210] group-hover:text-[#1d2bff]">
                       {profile.platform}
                     </p>
                     <p className="font-mono-hud truncate text-[10px] text-[#8a867c]">
-                      @{profile.username} · {profile.focus}
+                      @{profile.username}
                     </p>
                   </div>
                 </div>
@@ -67,28 +64,25 @@ export function ProfilesAndCredentials() {
           </div>
         </div>
 
-        {/* Certificates & Hackathons Column */}
+        {/* Compact Certificates & Hackathons Column */}
         <div className="min-w-0 lg:col-span-6">
           <span className="eyebrow-tag">04C / CREDENTIALS</span>
-          <h2 className="mt-4 font-display-condensed text-[clamp(2rem,4.2vw,3.3rem)] uppercase leading-[0.9] text-[#121210]">
+          <h2 className="mt-3 font-display-condensed text-[clamp(1.9rem,3.6vw,2.8rem)] uppercase leading-[0.9] text-[#121210]">
             CERTIFICATES &amp;{" "}
             <em className="font-serif-cobalt lowercase">hackathons</em>
           </h2>
-          <p className="mt-3 max-w-md text-[15px] leading-[1.55] text-[#4a4841]">
-            Verified hackathon participations and online assessments from my learning journey.
-          </p>
 
-          <div className="paper-card mt-7 divide-y divide-[#121210]/14 overflow-hidden rounded-[1.2rem]">
+          <div className="paper-card mt-5 divide-y divide-[#121210]/14 overflow-hidden rounded-[1.2rem]">
             {certificates.map((cert) => (
               <div
                 key={cert.id}
-                className="flex flex-col justify-between gap-3 px-5 py-4 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-2 px-4 py-3 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0">
-                  <p className="font-mono-hud text-[10px] uppercase tracking-[0.06em] text-[#1d2bff]">
+                  <p className="font-mono-hud text-[9px] uppercase tracking-[0.06em] text-[#1d2bff]">
                     {cert.category} · {cert.issuer}
                   </p>
-                  <h3 className="mt-0.5 text-[15px] font-bold text-[#121210]">
+                  <h3 className="mt-0.5 text-[14px] font-bold text-[#121210]">
                     {cert.title}
                   </h3>
                 </div>

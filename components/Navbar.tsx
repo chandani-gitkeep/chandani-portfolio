@@ -4,19 +4,24 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navItems } from "@/data/profile";
+import { useSmoothScroll } from "./SmoothScrollProvider";
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("about");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollToSection } = useSmoothScroll();
 
   useEffect(() => {
     const onScroll = () => {
-      const scrollPos = window.scrollY + 180;
+      const triggerY = window.innerHeight * 0.35;
       let current: string = navItems[0].id;
       for (const item of navItems) {
         const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= scrollPos) {
-          current = item.id;
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerY) {
+            current = item.id;
+          }
         }
       }
       setActiveSection(current);
@@ -37,10 +42,7 @@ export function Navbar() {
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    scrollToSection(id);
   };
 
   return (
@@ -90,7 +92,7 @@ export function Navbar() {
           aria-controls="mobile-hud-menu"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           className={`pointer-events-auto flex h-11 w-11 items-center justify-center rounded-[14px] border bg-[#fbf9f4]/75 text-[#121210] backdrop-blur-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d2bff] ${
-            mobileOpen ? "border-[#1d2bff] border-2" : "border-[#121210]/15"
+            mobileOpen ? "border-2 border-[#1d2bff]" : "border-[#121210]/15"
           }`}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

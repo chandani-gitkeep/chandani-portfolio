@@ -37,8 +37,8 @@ export const skillCategories: SkillCategory[] = [
     layerCode: "L1",
     slabLabel: "L1 / FRONTEND",
     title: "Frontend Development",
-    summary: "Building responsive interfaces while expanding into modern React, Next.js, and Tailwind CSS.",
-    keycaps: ["HTML5", "CSS3", "React.js", "Next.js"],
+    summary: "Building responsive interfaces while actively learning React, Next.js, and Tailwind CSS.",
+    keycaps: ["HTML5", "CSS3", "JavaScript", "React (Learning)", "Next.js (Learning)", "Tailwind (Learning)"],
     skills: [
       { name: "HTML5", role: "USED IN PROJECTS", status: "Used in Projects", iconKey: "html5" },
       { name: "CSS3", role: "USED IN PROJECTS", status: "Used in Projects", iconKey: "css3" },
@@ -54,7 +54,7 @@ export const skillCategories: SkillCategory[] = [
     slabLabel: "L2 / BACKEND",
     title: "Backend Development",
     summary: "Structured Java server-side engineering with Spring Boot, ORM mapping, and templating.",
-    keycaps: ["Spring Boot", "Servlets", "Thymeleaf", "Maven"],
+    keycaps: ["Java", "Spring Boot", "Hibernate", "Servlets", "Thymeleaf", "Maven"],
     skills: [
       { name: "Java", role: "CORE SERVER LANGUAGE", status: "Used in Projects", iconKey: "java" },
       { name: "Spring Boot", role: "USED IN PROJECTS · API", status: "Used in Projects", iconKey: "springboot" },
@@ -67,14 +67,14 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "databases",
     layerCode: "L3",
-    slabLabel: "L3 / DATABASES & ORM",
-    title: "Databases and ORM",
+    slabLabel: "L3 / DATABASE & ORM",
+    title: "Database and ORM",
     summary: "Relational schema modeling, SQL querying, and persistent storage via Hibernate & MySQL.",
-    keycaps: ["MySQL", "SQL", "Hibernate", "DBMS"],
+    keycaps: ["MySQL", "SQL", "Hibernate ORM", "DBMS"],
     skills: [
       { name: "MySQL", role: "USED IN PROJECTS", status: "Used in Projects", iconKey: "mysql" },
       { name: "SQL", role: "QUERYING & SCHEMAS", status: "Used in Projects", iconKey: "sql" },
-      { name: "Hibernate ORM", role: "ENTITY MAPPING", status: "Used in Projects", iconKey: "hibernate" },
+      { name: "Hibernate", role: "ORM & ENTITY MAPPING", status: "Used in Projects", iconKey: "hibernate" },
       { name: "Database Management Fundamentals", role: "CS CORE", status: "CS Core", iconKey: "dbms" },
     ],
   },
@@ -84,7 +84,7 @@ export const skillCategories: SkillCategory[] = [
     slabLabel: "L4 / CS FUNDAMENTALS",
     title: "Computer Science Fundamentals",
     summary: "Core undergraduate foundations guiding clean architecture and algorithmic thinking.",
-    keycaps: ["DSA", "OOP", "OS", "DBMS"],
+    keycaps: ["DSA", "OOP", "Operating Systems", "DBMS"],
     skills: [
       { name: "Data Structures and Algorithms", role: "CS CORE · PRACTICE", status: "CS Core", iconKey: "dsa" },
       { name: "Object-Oriented Programming", role: "CS CORE · DESIGN", status: "CS Core", iconKey: "oop" },
@@ -99,7 +99,7 @@ export const skillCategories: SkillCategory[] = [
     slabLabel: "L5 / DATA ANALYTICS",
     title: "Data Analytics",
     summary: "Exploratory data manipulation, spreadsheets, numerical Python, and visual reporting.",
-    keycaps: ["NumPy", "Excel", "Sheets", "Tableau"],
+    keycaps: ["Python", "NumPy (Learning)", "Excel (Learning)", "Sheets (Learning)", "Tableau (Learning)", "SQL"],
     skills: [
       { name: "Python", role: "DATA WORKFLOWS", status: "Used in Projects", iconKey: "python" },
       { name: "NumPy", role: "CURRENTLY LEARNING", status: "Learning", iconKey: "numpy" },
@@ -115,7 +115,7 @@ export const skillCategories: SkillCategory[] = [
     slabLabel: "L6 / DEVELOPER TOOLS",
     title: "Developer Tools",
     summary: "Version control and IDE tools used daily to write, debug, and collaborate on code.",
-    keycaps: ["Git", "GitHub", "VS Code", "IntelliJ"],
+    keycaps: ["Git", "GitHub", "VS Code", "IntelliJ IDEA"],
     skills: [
       { name: "Git", role: "VERSION CONTROL", status: "Used in Projects", iconKey: "git" },
       { name: "GitHub", role: "COLLABORATION", status: "Used in Projects", iconKey: "github" },
