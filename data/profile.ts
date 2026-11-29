@@ -24,7 +24,7 @@ export const personalInfo = {
   heroIntro:
     "Exploring software development, building meaningful projects, and learning through open-source collaboration.",
   resume: {
-    path: "/resume.pdf",
+    path: "/Chandani_Chaurasiya_Resume.pdf",
     downloadFilename: "Chandani_Chaurasiya_Resume.pdf",
   },
   avatar: {

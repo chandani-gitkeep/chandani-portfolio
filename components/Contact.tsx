@@ -116,7 +116,7 @@ export function Contact() {
     } else if (cmd === "github") {
       reply = personalInfo.social.github;
     } else if (cmd === "resume") {
-      reply = "opening /resume.pdf ...";
+      reply = "opening /Chandani_Chaurasiya_Resume.pdf ...";
       window.open(personalInfo.resume.path, "_blank", "noopener,noreferrer");
     }
 
