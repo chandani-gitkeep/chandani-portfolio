@@ -24,6 +24,12 @@ import {
   SiNumpy,
   SiGooglesheets,
   SiApachetomcat,
+  SiTypescript,
+  SiStreamlit,
+  SiPandas,
+  SiPlotly,
+  SiSqlite,
+  SiGooglegemini,
 } from "react-icons/si";
 import { FaJava, FaFileExcel } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
@@ -35,6 +41,9 @@ import {
   Workflow,
   Table2,
   Code2,
+  AudioLines,
+  PenTool,
+  SearchCode,
 } from "lucide-react";
 
 interface TechIconProps {
@@ -68,6 +77,24 @@ export function TechIcon({ iconKey, className = "h-5 w-5" }: TechIconProps) {
       return <SiCplusplus className={`${className} text-[#1d2bff]`} />;
     case "javascript":
       return <SiJavascript className={`${className} text-[#ca8a04]`} />;
+    case "typescript":
+      return <SiTypescript className={`${className} text-[#2563eb]`} />;
+    case "canvas":
+      return <PenTool className={`${className} text-[#1d2bff]`} />;
+    case "gemini":
+      return <SiGooglegemini className={`${className} text-[#1d2bff]`} />;
+    case "whisper":
+      return <AudioLines className={`${className} text-[#ff5a1f]`} />;
+    case "sqlite":
+      return <SiSqlite className={`${className} text-[#0284c7]`} />;
+    case "streamlit":
+      return <SiStreamlit className={`${className} text-[#e11d48]`} />;
+    case "pandas":
+      return <SiPandas className={`${className} text-[#121210]`} />;
+    case "plotly":
+      return <SiPlotly className={`${className} text-[#1d2bff]`} />;
+    case "tfidf":
+      return <SearchCode className={`${className} text-[#1d2bff]`} />;
     case "html5":
       return <SiHtml5 className={`${className} text-[#ea580c]`} />;
     case "css3":

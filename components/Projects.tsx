@@ -197,11 +197,17 @@ export function Projects() {
                       {project.name}
                     </h3>
 
-                    <p className="mt-3 text-[15px] leading-[1.55] text-[#4a4841]">
+                    {project.subtitle && (
+                      <p className="font-serif-cobalt mt-1 text-[1.1rem] leading-snug">
+                        {project.subtitle}
+                      </p>
+                    )}
+
+                    <p className="mt-2.5 text-[14px] leading-[1.52] text-[#4a4841] sm:text-[15px]">
                       {project.shortDescription}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
@@ -221,7 +227,7 @@ export function Projects() {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-[#121210]/12 pt-4">
+                  <div className="mt-5 flex flex-wrap items-center gap-5 border-t border-[#121210]/12 pt-4">
                     {project.liveDemoUrl && (
                       <a
                         href={project.liveDemoUrl}
@@ -229,7 +235,7 @@ export function Projects() {
                         rel="noopener noreferrer"
                         className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
                       >
-                        <span>Live Demo</span>
+                        <span>{project.demoLabel ?? "Live Demo"}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
@@ -323,9 +329,32 @@ export function Projects() {
                 {selectedProject.name}
               </h3>
 
+              {selectedProject.subtitle && (
+                <p className="font-serif-cobalt mt-0.5 text-xl">
+                  {selectedProject.subtitle}
+                </p>
+              )}
+
               <p className="mt-3 text-[15px] leading-[1.6] text-[#4a4841]">
                 {selectedProject.longDescription}
               </p>
+
+              {selectedProject.contextNote && (
+                <p className="font-mono-hud mt-3 rounded-xl border border-[#1d2bff]/25 bg-[#dfe2ff]/45 px-3.5 py-2 text-[11px] text-[#121210]">
+                  {selectedProject.contextNote}
+                </p>
+              )}
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {selectedProject.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono-hud rounded-full border border-[#121210]/14 bg-[#f2eee5]/80 px-2.5 py-0.5 text-[10px] text-[#121210]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
 
               {selectedProject.screenshot && (
                 <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-xl border border-[#121210]/15">
@@ -395,7 +424,7 @@ export function Projects() {
                       rel="noopener noreferrer"
                       className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#1d2bff]"
                     >
-                      <span>Open Live Demo</span>
+                      <span>{selectedProject.demoLabel ? `Open ${selectedProject.demoLabel}` : "Open Live Demo"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}
