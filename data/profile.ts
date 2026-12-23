@@ -23,10 +23,20 @@ export const personalInfo = {
   tagline: "Learn. Build. Contribute. Grow.",
   heroIntro:
     "Exploring software development, building meaningful projects, and learning through open-source collaboration.",
-  resume: {
-    path: "/Chandani_Chaurasiya_Resume.pdf",
-    downloadFilename: "Chandani_Chaurasiya_Resume.pdf",
-  },
+  resumes: [
+    {
+      id: "base",
+      label: "Base Resume",
+      path: "/Chandani_Chaurasiya_Base_Resume.pdf",
+      downloadFilename: "Chandani_Chaurasiya_Base_Resume.pdf",
+    },
+    {
+      id: "tech",
+      label: "Tech Resume",
+      path: "/Chandani_Chaurasiya_Tech_Resume.pdf",
+      downloadFilename: "Chandani_Chaurasiya_Tech_Resume.pdf",
+    },
+  ],
   avatar: {
     src: "/images/chandani-hero-3d.png",
     alt: "Original 3D cartoon developer illustration of Chandani Chaurasiya",

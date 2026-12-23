@@ -5,10 +5,11 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownToLine, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import { contactContent, personalInfo } from "@/data/profile";
+import { ResumeLinks } from "./ResumeLinks";
 import { WebGLErrorBoundary, useWebGLSupport } from "./WebGLErrorBoundary";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -116,8 +117,9 @@ export function Contact() {
     } else if (cmd === "github") {
       reply = personalInfo.social.github;
     } else if (cmd === "resume") {
-      reply = "opening /Chandani_Chaurasiya_Resume.pdf ...";
-      window.open(personalInfo.resume.path, "_blank", "noopener,noreferrer");
+      const [baseResume, techResume] = personalInfo.resumes;
+      reply = `resumes: ${baseResume.path} | ${techResume.path} — opening tech resume...`;
+      window.open(techResume.path, "_blank", "noopener,noreferrer");
     }
 
     setTermOutput((prev) => [...prev.slice(-4), `$ ${cmd}`, reply]);
@@ -281,26 +283,9 @@ export function Contact() {
             >
               {showEmailForm ? "Hide Message Form" : "Write a Message"}
             </button>
-
-            <a
-              href={personalInfo.resume.path}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
-            >
-              <span>View Resume</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-
-            <a
-              href={personalInfo.resume.path}
-              download={personalInfo.resume.downloadFilename}
-              className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
-            >
-              <span>Download Resume</span>
-              <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
           </div>
+
+          <ResumeLinks className="mt-3" />
 
           {showEmailForm && (
             <form

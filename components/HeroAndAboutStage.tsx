@@ -5,8 +5,9 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { aboutContent, personalInfo } from "@/data/profile";
+import { ResumeLinks } from "./ResumeLinks";
 import { WebGLErrorBoundary, useWebGLSupport } from "./WebGLErrorBoundary";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -136,45 +137,30 @@ export function HeroAndAboutStage() {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5">
-              <a
-                href={personalInfo.resume.path}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono-hud inline-flex items-center gap-1.5 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
-              >
-                <span>View Resume</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+            <div className="mt-6 space-y-3">
+              <ResumeLinks />
 
-              <a
-                href={personalInfo.resume.path}
-                download={personalInfo.resume.downloadFilename}
-                className="font-mono-hud inline-flex items-center gap-1.5 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
-              >
-                <span>Download Resume</span>
-                <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href={personalInfo.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-hud inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#4a4841] transition hover:text-[#1d2bff]"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
 
-              <a
-                href={personalInfo.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono-hud inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#4a4841] transition hover:text-[#1d2bff]"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-              </a>
-
-              <a
-                href={personalInfo.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono-hud inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#4a4841] transition hover:text-[#1d2bff]"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-              </a>
+                <a
+                  href={personalInfo.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-hud inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#4a4841] transition hover:text-[#1d2bff]"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             {/* Mobile/Tablet Fallback Character */}
