@@ -12,8 +12,8 @@ export const codingProfiles: CodingProfile[] = [
   {
     id: "github",
     platform: "GitHub",
-    username: "chandanitech25-tech",
-    url: "https://github.com/chandanitech25-tech",
+    username: "chandani-gitkeep",
+    url: "https://github.com/chandani-gitkeep",
     iconKey: "github",
     focus: "Project repositories, source code & open-source learning",
     accentColor: "#14B8A6",

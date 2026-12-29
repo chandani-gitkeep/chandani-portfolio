@@ -156,7 +156,7 @@ export function Contact() {
     >
       <div className="mx-auto grid w-full max-w-[1360px] items-center gap-12 lg:grid-cols-12">
         {/* Left Column: Headline, Interactive Terminal & Pill Links */}
-        <div data-safe-zone className="min-w-0 lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <span className="eyebrow-tag">{contactContent.eyebrow}</span>
 
           <h2 className="mt-4 font-display-condensed text-[clamp(2.3rem,5.4vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
@@ -171,7 +171,10 @@ export function Contact() {
           </p>
 
           {/* Interactive Dark Terminal Window */}
-          <div className="mt-7 max-w-[36rem] overflow-hidden rounded-2xl bg-[#121210] text-[#f2eee5] shadow-[0_36px_65px_-30px_rgba(18,18,16,0.58)]">
+          <div
+            data-blur-zone
+            className="mt-7 max-w-[36rem] overflow-hidden rounded-2xl bg-[#121210] text-[#f2eee5] shadow-[0_36px_65px_-30px_rgba(18,18,16,0.58)]"
+          >
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5a1f]" />
@@ -232,7 +235,7 @@ export function Contact() {
           </div>
 
           {/* Architectural Pill Buttons */}
-          <div className="mt-6 flex max-w-[40rem] flex-col gap-3 sm:flex-row">
+          <div data-blur-zone className="mt-6 flex max-w-[40rem] flex-col gap-3 sm:flex-row">
             <a
               href={personalInfo.social.github}
               target="_blank"
@@ -267,7 +270,7 @@ export function Contact() {
           </div>
 
           {/* Secondary Utility Links */}
-          <div className="mt-4 flex flex-wrap items-center gap-4">
+          <div data-blur-zone className="mt-4 flex w-fit flex-wrap items-center gap-4">
             <a
               href={personalInfo.social.email}
               className="font-mono-hud inline-flex items-center gap-1.5 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
@@ -347,8 +350,8 @@ export function Contact() {
         </div>
 
         {/* Right Column: Genuine 3D Circular Pedestal + Character */}
-        <div data-safe-zone className="min-w-0 lg:col-span-5">
-          <div className="hidden h-[82vh] w-[110%] -ml-[5%] lg:block">
+        <div className="min-w-0 lg:col-span-5">
+          <div data-blur-zone className="hidden h-[82vh] w-[110%] -ml-[5%] lg:block">
             {webglSupported ? (
               <WebGLErrorBoundary fallback={<StaticContactPedestalFallback />}>
                 <ContactPedestal3D scrollProgressRef={contactProgressRef} />

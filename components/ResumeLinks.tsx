@@ -17,6 +17,7 @@ export function ResumeLinks({ className = "" }: ResumeLinksProps) {
       {personalInfo.resumes.map((resume) => (
         <div
           key={resume.id}
+          data-blur-zone
           className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#121210]/15 bg-[#fbf9f4]/85 px-3.5 py-1.5 sm:rounded-full"
         >
           <span className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#4a4841]">

@@ -89,7 +89,7 @@ export function TechStack() {
     >
       <div className="mx-auto grid w-full max-w-[1360px] items-center gap-10 lg:grid-cols-12">
         {/* Left Column: Active Layer Heading + Dynamic Hairline Skills */}
-        <div data-safe-zone className="min-w-0 lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <span className="eyebrow-tag">02 / THE STACK</span>
 
           <h2 className="mt-3 font-display-condensed text-[clamp(2.3rem,5vw,4.1rem)] uppercase leading-[0.88] text-[#121210]">
@@ -116,7 +116,7 @@ export function TechStack() {
             </div>
 
             {/* Hairline Skill Rows */}
-            <div className="mt-5 border-t border-[#121210]/14">
+            <div data-blur-zone className="mt-5 border-t border-[#121210]/14">
               {activeCategory.skills.map((skill) => (
                 <div
                   key={`${activeCategory.id}-${skill.name}`}
@@ -144,9 +144,10 @@ export function TechStack() {
 
           {/* Bottom L0..L6 Layer Indicator / Switcher */}
           <div
+            data-blur-zone
             role="tablist"
             aria-label="Technical stack categories"
-            className="mt-6 flex flex-wrap gap-x-3.5 gap-y-2"
+            className="mt-6 flex w-fit flex-wrap gap-x-3.5 gap-y-2"
           >
             {skillCategories.map((cat, idx) => {
               const selected = idx === activeIndex;
@@ -179,9 +180,9 @@ export function TechStack() {
         </div>
 
         {/* Right Column: Exploding 3D Stack WebGL Scene (Desktop) + Mobile Fallback */}
-        <div data-safe-zone className="min-w-0 lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           {/* Desktop Genuine 3D Exploding Stack */}
-          <div className="hidden h-[88vh] w-[110%] -ml-[5%] lg:block">
+          <div data-blur-zone className="hidden h-[88vh] w-[110%] -ml-[5%] lg:block">
             {webglSupported ? (
               <WebGLErrorBoundary
                 fallback={<StackFallbackPanel activeCategory={activeCategory} />}

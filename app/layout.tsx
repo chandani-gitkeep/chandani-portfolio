@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "Developer Portfolio",
     "Open Source",
   ],
-  authors: [{ name: "Chandani Chaurasiya", url: "https://github.com/chandanitech25-tech" }],
+  authors: [{ name: "Chandani Chaurasiya", url: "https://github.com/chandani-gitkeep" }],
   openGraph: {
     type: "website",
     locale: "en_IN",

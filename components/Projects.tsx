@@ -68,7 +68,7 @@ export function Projects() {
     <div className="relative">
       {/* Architectural Outline Marquee Strip */}
       <div
-        data-safe-zone
+        data-blur-zone
         className="relative z-10 overflow-hidden border-y border-[#121210]/14 bg-[#f2eee5]/60 py-5"
       >
         <div className="animate-marquee items-center gap-8">
@@ -98,7 +98,7 @@ export function Projects() {
           style={{ paddingInline: "var(--pad)" }}
         >
           {/* Opening Editorial Panel */}
-          <div data-safe-zone className="shrink-0 lg:w-[380px] lg:pr-6">
+          <div className="shrink-0 lg:w-[380px] lg:pr-6">
             <span className="eyebrow-tag">04 / DEPLOYMENTS</span>
             <h2 className="mt-4 font-display-condensed text-[clamp(2.5rem,5vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
               THINGS I&apos;VE{" "}
@@ -110,6 +110,7 @@ export function Projects() {
               Selected completed software projects across Generative AI, RAG support automation, cross-platform apps, data visualization, and REST APIs.
             </p>
             <a
+              data-blur-zone
               href={personalInfo.social.github}
               target="_blank"
               rel="noopener noreferrer"
@@ -124,7 +125,6 @@ export function Projects() {
           {projects.map((project) => (
             <article
               key={project.id}
-              data-safe-zone
               className="relative w-full shrink-0 pt-6 lg:w-[min(62rem,72vw)]"
             >
               {/* Outlined Numeral Behind Top-Right */}
@@ -266,6 +266,18 @@ export function Projects() {
                       </a>
                     )}
 
+                    {project.linkedinPostUrl && (
+                      <a
+                        href={project.linkedinPostUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] transition hover:border-[#1d2bff] hover:text-[#1d2bff]"
+                      >
+                        <span>LinkedIn Post</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
@@ -281,7 +293,7 @@ export function Projects() {
 
           {/* End Cap CTA on Desktop */}
           <div
-            data-safe-zone
+            data-blur-zone
             className="hidden shrink-0 lg:flex lg:w-[260px] lg:flex-col lg:items-start lg:justify-center lg:pl-4"
           >
             <span className="font-mono-hud text-[10px] uppercase tracking-[0.08em] text-[#8a867c]">
@@ -329,7 +341,7 @@ export function Projects() {
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="font-mono-hud text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1d2bff]">
+              <span className="font-mono-hud block pr-12 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1d2bff]">
                 PROJECT {selectedProject.index} · {selectedProject.category} · {selectedProject.status}
               </span>
 
@@ -465,7 +477,8 @@ export function Projects() {
 
               {(selectedProject.githubUrl ||
                 selectedProject.liveDemoUrl ||
-                selectedProject.watchDemoUrl) && (
+                selectedProject.watchDemoUrl ||
+                selectedProject.linkedinPostUrl) && (
                 <div className="mt-6 flex flex-wrap gap-5 border-t border-[#121210]/12 pt-5">
                   {selectedProject.liveDemoUrl && (
                     <a
@@ -497,6 +510,17 @@ export function Projects() {
                       className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] hover:border-[#1d2bff] hover:text-[#1d2bff]"
                     >
                       <span>GitHub Repo</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {selectedProject.linkedinPostUrl && (
+                    <a
+                      href={selectedProject.linkedinPostUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono-hud inline-flex items-center gap-1 border-b border-[#121210] pb-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121210] hover:border-[#1d2bff] hover:text-[#1d2bff]"
+                    >
+                      <span>LinkedIn Post</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}

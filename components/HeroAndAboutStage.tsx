@@ -118,8 +118,7 @@ export function HeroAndAboutStage() {
             id="home"
             className="flex min-h-[100svh] flex-col justify-center pt-24 pb-10 sm:pt-28"
           >
-            <div data-safe-zone className="w-full">
-              <h1 className="select-none">
+            <h1 className="select-none">
               <span className="font-display-condensed block text-[clamp(3.35rem,11.2vw,9.2rem)] leading-[0.82] uppercase text-[#121210]">
                 {personalInfo.firstName}
               </span>
@@ -141,7 +140,7 @@ export function HeroAndAboutStage() {
             <div className="mt-6 space-y-3">
               <ResumeLinks />
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div data-blur-zone className="flex w-fit flex-wrap items-center gap-x-5 gap-y-2">
                 <a
                   href={personalInfo.social.github}
                   target="_blank"
@@ -163,7 +162,6 @@ export function HeroAndAboutStage() {
                 </a>
               </div>
             </div>
-            </div>
 
             {/* Mobile/Tablet Fallback Character */}
             <div className="mt-10 lg:hidden">
@@ -177,8 +175,7 @@ export function HeroAndAboutStage() {
             id="about"
             className="flex min-h-[100svh] scroll-mt-20 flex-col justify-center pt-28 pb-20 sm:pt-32 sm:pb-28"
           >
-            <div data-safe-zone className="w-full">
-              <span className="eyebrow-tag">{aboutContent.eyebrow}</span>
+            <span className="eyebrow-tag">{aboutContent.eyebrow}</span>
 
             <h2 className="mt-4 font-display-condensed text-[clamp(2.4rem,5.5vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
               BUILDING SOFTWARE BY{" "}
@@ -217,7 +214,7 @@ export function HeroAndAboutStage() {
               ))}
             </div>
 
-            <div className="mt-6 flex max-w-[42rem] flex-wrap items-center gap-2">
+            <div data-blur-zone className="mt-6 flex max-w-[42rem] flex-wrap items-center gap-2">
               {aboutContent.interests.map((item) => (
                 <span
                   key={item.title}
@@ -234,7 +231,6 @@ export function HeroAndAboutStage() {
                 </span>
               ))}
             </div>
-            </div>
           </section>
         </div>
 
@@ -242,10 +238,9 @@ export function HeroAndAboutStage() {
         <div className="hidden lg:col-span-5 lg:block">
           <div
             ref={sticky3DRef}
-            data-safe-zone
             className="sticky top-0 flex h-[100svh] items-center justify-center"
           >
-            <div className="h-[96vh] w-[115%] -ml-[7%]">
+            <div data-blur-zone className="h-[96vh] w-[115%] -ml-[7%]">
               {webglSupported ? (
                 <WebGLErrorBoundary fallback={<StaticCharacterFallback />}>
                   <HeroAboutPlinth3D scrollProgressRef={scrollProgressRef} />

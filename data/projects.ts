@@ -18,6 +18,7 @@ export interface ProjectItem {
   githubUrl?: string;
   liveDemoUrl?: string;
   watchDemoUrl?: string;
+  linkedinPostUrl?: string;
   screenshot?: {
     src: string;
     alt: string;
@@ -110,7 +111,7 @@ export const projects: ProjectItem[] = [
       "Real-time SQLite resolution analytics and Plotly charts for support staff",
       "Exportable CSV and formatted text resolution reports",
     ],
-    githubUrl: "https://github.com/chandanitech25-tech/EduResolve-AI",
+    githubUrl: "https://github.com/chandani-gitkeep/EduResolve-AI",
     liveDemoUrl: "https://eduresolve-ai.streamlit.app/",
     screenshot: {
       src: "/images/eduresolve-ai.png",
@@ -150,7 +151,7 @@ export const projects: ProjectItem[] = [
       "Duplicate complaint similarity detection modal and ticket timeline tracking",
       "Admin analytics, department monitoring, SLA tracking, and feedback review screens",
     ],
-    githubUrl: "https://github.com/chandanitech25-tech/campus-care",
+    githubUrl: "https://github.com/chandani-gitkeep/campus-care",
     liveDemoUrl: "https://campus-care-three-gamma.vercel.app/",
     screenshot: {
       src: "/images/campus-care.png",
@@ -183,7 +184,7 @@ export const projects: ProjectItem[] = [
       "Structured management tables for Products, Users, and Order statuses",
       "Responsive dark-mode layout styled with Tailwind CSS",
     ],
-    githubUrl: "https://github.com/chandanitech25-tech/react-admin-dashboard",
+    githubUrl: "https://github.com/chandani-gitkeep/react-admin-dashboard",
     liveDemoUrl: "https://react-admin-dashboard-mu-amber.vercel.app/",
     screenshot: {
       src: "/images/react-admin-dashboard.png",
@@ -217,12 +218,68 @@ export const projects: ProjectItem[] = [
       "Top public repositories listing with direct external repository links",
       "Built-in Dark / Light mode toggle and mobile-responsive layout",
     ],
-    githubUrl: "https://github.com/chandanitech25-tech/GitHub-User-Explorer",
-    liveDemoUrl: "https://chandanitech25-tech.github.io/GitHub-User-Explorer/",
+    githubUrl: "https://github.com/chandani-gitkeep/GitHub-User-Explorer",
+    liveDemoUrl: "https://chandani-gitkeep.github.io/GitHub-User-Explorer/",
     screenshot: {
       src: "/images/github-user-explorer.png",
       alt: "GitHub User Explorer live deployment showing developer profile card and public repositories",
     },
+    accent: "teal",
+  },
+  {
+    id: "protopool",
+    index: "06",
+    name: "ProtoPool",
+    category: "Full-Stack Platform & Engineering Tools",
+    subtitle: "Robotics & Innovation Resource Sharing Platform",
+    status: "Completed",
+    shortDescription:
+      "Peer-to-peer and institutional robotics hardware sharing platform featuring rental bookings, FIFO waitlists, QR custody handover, 0-1 Knapsack DP budget optimization, and hardware compatibility checks.",
+    longDescription:
+      "A full-stack robotics and innovation resource sharing platform built with Java 25, Spring Boot 3.5, MySQL, and a vanilla HTML/CSS/JavaScript frontend, paired with a Python Pandas/NumPy demand-forecasting module. Enables students, equipment owners, and robotics clubs to list, discover, reserve, and track lab hardware with JWT/RBAC security, QR pickup/return verification, Smart Project Builder BOMs, and algorithmic budget optimization.",
+    problemStatement:
+      "Engineering students and college labs frequently purchase expensive sensors, microcontrollers, and prototyping instruments for single projects while idle lab equipment lacks structured reservations, compatibility checks, and custody tracking.",
+    implementedSolution:
+      "Built a modular Spring Boot monolith backed by a 20-table MySQL schema with HttpOnly JWT + CSRF security, reservation locking, QR custody handovers, a Multiple-Choice 0-1 Knapsack DP vs Greedy budget optimizer, COA hardware compatibility analyzer, and Python Pandas/NumPy rental analytics.",
+    contribution:
+      "Designed and implemented the Java/Spring Boot backend, 20-table MySQL schema and migrations, Spring Security JWT/RBAC authentication, multi-role frontend workspace, Smart Project Builder, Knapsack DP/Greedy optimizer, COA compatibility engine, Python analytics service, and automated test suite.",
+    contextNote:
+      "Developed for PromptWars × Innovation Carnival – FLUX (Hack2skill) at Physics Wallah Institute of Innovation.",
+    techStack: [
+      "Java 25",
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate / JPA",
+      "MySQL",
+      "HTML / CSS / JS",
+      "Python / Pandas / NumPy",
+    ],
+    features: [
+      "Equipment marketplace with multi-filter search, wishlist, and live IST availability quotes",
+      "Rental booking lifecycle with FIFO waitlist promotion, QR pickup/return custody, and maintenance logs",
+      "Smart Project Builder with templates, custom BOMs, and rent-vs-buy cost comparisons",
+      "Multiple-Choice 0-1 Knapsack DP vs Greedy budget optimizer and COA hardware compatibility checker",
+      "Role-based Student, Equipment Owner, Club Admin, and Platform Admin workspaces with analytics",
+    ],
+    githubUrl: "https://github.com/chandani-gitkeep/ProtoPool",
+    linkedinPostUrl:
+      "https://www.linkedin.com/posts/chandani-chaurasiya-71a2b5397_protopool-pwioi-pwinstituteofinnovation-activity-7534902594658357248-tLRw",
+    screenshot: {
+      src: "/images/protopool-home.png",
+      alt: "ProtoPool robotics equipment marketplace homepage with search and hardware sharing overview",
+    },
+    additionalScreenshots: [
+      {
+        src: "/images/protopool-dashboard.png",
+        alt: "ProtoPool student workspace dashboard displaying catalog, Smart Project Builder, Budget Optimizer, and bookings navigation",
+      },
+      {
+        src: "/images/protopool-engineering.png",
+        alt: "ProtoPool Smart Project Builder, Budget Optimizer, and COA Compatibility Checker section",
+      },
+    ],
+    availabilityNote:
+      "GitHub source repository, UI screenshots, and LinkedIn showcase post are available. Public cloud demo is currently offline pending external managed MySQL and production environment variable setup.",
     accent: "teal",
   },
 ];

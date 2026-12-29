@@ -42,8 +42,8 @@ export const personalInfo = {
     alt: "Original 3D cartoon developer illustration of Chandani Chaurasiya",
   },
   social: {
-    github: "https://github.com/chandanitech25-tech",
-    githubHandle: "chandanitech25-tech",
+    github: "https://github.com/chandani-gitkeep",
+    githubHandle: "chandani-gitkeep",
     linkedin: "https://www.linkedin.com/in/chandani-chaurasiya-71a2b5397/",
     linkedinHandle: "in/chandani-chaurasiya",
     email: "mailto:chandani.tech25@gmail.com",
