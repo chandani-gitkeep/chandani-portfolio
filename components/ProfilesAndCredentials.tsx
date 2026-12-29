@@ -86,12 +86,12 @@ export function ProfilesAndCredentials() {
   return (
     <section
       id="profiles-credentials"
-      className="relative z-[3] py-14 sm:py-20"
+      className="relative scroll-mt-20 py-14 sm:py-20"
       style={{ paddingInline: "var(--pad)" }}
     >
-      <div className="mx-auto grid w-full max-w-[1360px] gap-10 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1360px] gap-10 lg:grid-cols-12">
         {/* Compact Coding Profiles Column */}
-        <div className="min-w-0 lg:col-span-6">
+        <div data-safe-zone className="min-w-0 lg:col-span-6">
           <span className="eyebrow-tag">04B / CODING PROFILES</span>
           <h2 className="mt-3 font-display-condensed text-[clamp(1.9rem,3.6vw,2.8rem)] uppercase leading-[0.9] text-[#121210]">
             PRACTICE &amp;{" "}
@@ -128,7 +128,7 @@ export function ProfilesAndCredentials() {
         </div>
 
         {/* Compact Certificates & Hackathons Column */}
-        <div className="min-w-0 lg:col-span-6">
+        <div data-safe-zone className="min-w-0 lg:col-span-6">
           <span className="eyebrow-tag">04C / CREDENTIALS</span>
           <h2 className="mt-3 font-display-condensed text-[clamp(1.9rem,3.6vw,2.8rem)] uppercase leading-[0.9] text-[#121210]">
             CERTIFICATES &amp;{" "}

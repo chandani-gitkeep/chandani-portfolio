@@ -106,7 +106,7 @@ export function HeroAndAboutStage() {
   }, []);
 
   return (
-    <div ref={stageRef} className="relative z-[3]">
+    <div ref={stageRef} className="relative z-10">
       <div
         className="mx-auto grid w-full max-w-[1360px] lg:grid-cols-12 lg:gap-8"
         style={{ paddingInline: "var(--pad)" }}
@@ -116,9 +116,10 @@ export function HeroAndAboutStage() {
           {/* HERO SECTION */}
           <section
             id="home"
-            className="flex min-h-[100svh] flex-col justify-center pt-20 pb-10 sm:pt-24"
+            className="flex min-h-[100svh] flex-col justify-center pt-24 pb-10 sm:pt-28"
           >
-            <h1 className="select-none">
+            <div data-safe-zone className="w-full">
+              <h1 className="select-none">
               <span className="font-display-condensed block text-[clamp(3.35rem,11.2vw,9.2rem)] leading-[0.82] uppercase text-[#121210]">
                 {personalInfo.firstName}
               </span>
@@ -162,6 +163,7 @@ export function HeroAndAboutStage() {
                 </a>
               </div>
             </div>
+            </div>
 
             {/* Mobile/Tablet Fallback Character */}
             <div className="mt-10 lg:hidden">
@@ -173,9 +175,10 @@ export function HeroAndAboutStage() {
           <section
             ref={aboutRef}
             id="about"
-            className="flex min-h-[100svh] flex-col justify-center pt-28 pb-20 sm:pt-32 sm:pb-28"
+            className="flex min-h-[100svh] scroll-mt-20 flex-col justify-center pt-28 pb-20 sm:pt-32 sm:pb-28"
           >
-            <span className="eyebrow-tag">{aboutContent.eyebrow}</span>
+            <div data-safe-zone className="w-full">
+              <span className="eyebrow-tag">{aboutContent.eyebrow}</span>
 
             <h2 className="mt-4 font-display-condensed text-[clamp(2.4rem,5.5vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
               BUILDING SOFTWARE BY{" "}
@@ -231,6 +234,7 @@ export function HeroAndAboutStage() {
                 </span>
               ))}
             </div>
+            </div>
           </section>
         </div>
 
@@ -238,6 +242,7 @@ export function HeroAndAboutStage() {
         <div className="hidden lg:col-span-5 lg:block">
           <div
             ref={sticky3DRef}
+            data-safe-zone
             className="sticky top-0 flex h-[100svh] items-center justify-center"
           >
             <div className="h-[96vh] w-[115%] -ml-[7%]">

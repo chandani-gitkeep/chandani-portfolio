@@ -65,9 +65,12 @@ export function Projects() {
   }, []);
 
   return (
-    <div className="relative z-[3]">
+    <div className="relative">
       {/* Architectural Outline Marquee Strip */}
-      <div className="overflow-hidden border-y border-[#121210]/14 bg-[#f2eee5]/60 py-5">
+      <div
+        data-safe-zone
+        className="relative z-10 overflow-hidden border-y border-[#121210]/14 bg-[#f2eee5]/60 py-5"
+      >
         <div className="animate-marquee items-center gap-8">
           {[...marqueeWords, ...marqueeWords, ...marqueeWords].map((word, idx) => (
             <React.Fragment key={`${word}-${idx}`}>
@@ -87,7 +90,7 @@ export function Projects() {
       <section
         ref={workSectionRef}
         id="work"
-        className="relative overflow-hidden py-16 lg:flex lg:h-[100svh] lg:items-center lg:py-0"
+        className="relative z-10 scroll-mt-20 overflow-hidden py-20 lg:flex lg:h-[100svh] lg:items-center lg:pt-14 lg:pb-0"
       >
         <div
           ref={trackRef}
@@ -95,7 +98,7 @@ export function Projects() {
           style={{ paddingInline: "var(--pad)" }}
         >
           {/* Opening Editorial Panel */}
-          <div className="shrink-0 lg:w-[380px] lg:pr-6">
+          <div data-safe-zone className="shrink-0 lg:w-[380px] lg:pr-6">
             <span className="eyebrow-tag">04 / DEPLOYMENTS</span>
             <h2 className="mt-4 font-display-condensed text-[clamp(2.5rem,5vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
               THINGS I&apos;VE{" "}
@@ -121,6 +124,7 @@ export function Projects() {
           {projects.map((project) => (
             <article
               key={project.id}
+              data-safe-zone
               className="relative w-full shrink-0 pt-6 lg:w-[min(62rem,72vw)]"
             >
               {/* Outlined Numeral Behind Top-Right */}
@@ -276,7 +280,10 @@ export function Projects() {
           ))}
 
           {/* End Cap CTA on Desktop */}
-          <div className="hidden shrink-0 lg:flex lg:w-[260px] lg:flex-col lg:items-start lg:justify-center lg:pl-4">
+          <div
+            data-safe-zone
+            className="hidden shrink-0 lg:flex lg:w-[260px] lg:flex-col lg:items-start lg:justify-center lg:pl-4"
+          >
             <span className="font-mono-hud text-[10px] uppercase tracking-[0.08em] text-[#8a867c]">
               MORE REPOSITORIES
             </span>

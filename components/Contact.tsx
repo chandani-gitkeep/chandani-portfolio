@@ -151,12 +151,12 @@ export function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative z-[3] flex min-h-[92svh] items-center pt-16 pb-16 sm:pt-20 sm:pb-20"
+      className="relative z-10 flex min-h-[92svh] scroll-mt-20 items-center pt-20 pb-16 sm:pt-24 sm:pb-20"
       style={{ paddingInline: "var(--pad)" }}
     >
       <div className="mx-auto grid w-full max-w-[1360px] items-center gap-12 lg:grid-cols-12">
         {/* Left Column: Headline, Interactive Terminal & Pill Links */}
-        <div className="min-w-0 lg:col-span-7">
+        <div data-safe-zone className="min-w-0 lg:col-span-7">
           <span className="eyebrow-tag">{contactContent.eyebrow}</span>
 
           <h2 className="mt-4 font-display-condensed text-[clamp(2.3rem,5.4vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
@@ -347,7 +347,7 @@ export function Contact() {
         </div>
 
         {/* Right Column: Genuine 3D Circular Pedestal + Character */}
-        <div className="min-w-0 lg:col-span-5">
+        <div data-safe-zone className="min-w-0 lg:col-span-5">
           <div className="hidden h-[82vh] w-[110%] -ml-[5%] lg:block">
             {webglSupported ? (
               <WebGLErrorBoundary fallback={<StaticContactPedestalFallback />}>

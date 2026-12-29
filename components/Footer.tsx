@@ -8,10 +8,13 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t border-[#121210]/14 py-8"
+      className="relative z-10 border-t border-[#121210]/14 py-8"
       style={{ paddingInline: "var(--pad)" }}
     >
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div
+        data-safe-zone
+        className="mx-auto flex w-full max-w-[1360px] flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
+      >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="font-display-condensed text-lg uppercase text-[#121210]">
             {personalInfo.name}

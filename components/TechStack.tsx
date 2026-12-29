@@ -84,12 +84,12 @@ export function TechStack() {
     <section
       ref={sectionRef}
       id="stack"
-      className="relative z-[3] flex min-h-[100svh] items-center py-16 lg:h-[100svh] lg:py-0"
+      className="relative z-10 flex min-h-[100svh] scroll-mt-20 items-center pt-20 pb-16 lg:h-[100svh] lg:pt-14 lg:pb-0"
       style={{ paddingInline: "var(--pad)" }}
     >
       <div className="mx-auto grid w-full max-w-[1360px] items-center gap-10 lg:grid-cols-12">
         {/* Left Column: Active Layer Heading + Dynamic Hairline Skills */}
-        <div className="min-w-0 lg:col-span-6">
+        <div data-safe-zone className="min-w-0 lg:col-span-6">
           <span className="eyebrow-tag">02 / THE STACK</span>
 
           <h2 className="mt-3 font-display-condensed text-[clamp(2.3rem,5vw,4.1rem)] uppercase leading-[0.88] text-[#121210]">
@@ -157,7 +157,7 @@ export function TechStack() {
                   ? "ANALYTICS"
                   : cat.id === "tools"
                   ? "TOOLS"
-                  : cat.title.split(" ")[0];
+                  : cat.title.split(" ")[0].replace(/,$/, "");
               return (
                 <button
                   key={cat.id}
@@ -179,7 +179,7 @@ export function TechStack() {
         </div>
 
         {/* Right Column: Exploding 3D Stack WebGL Scene (Desktop) + Mobile Fallback */}
-        <div className="min-w-0 lg:col-span-6">
+        <div data-safe-zone className="min-w-0 lg:col-span-6">
           {/* Desktop Genuine 3D Exploding Stack */}
           <div className="hidden h-[88vh] w-[110%] -ml-[5%] lg:block">
             {webglSupported ? (

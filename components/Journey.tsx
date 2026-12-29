@@ -44,12 +44,12 @@ export function Journey() {
   return (
     <section
       id="journey"
-      className="relative z-[3] py-20 sm:py-28"
+      className="relative z-10 scroll-mt-20 py-20 sm:py-28"
       style={{ paddingInline: "var(--pad)" }}
     >
       <div className="mx-auto grid w-full max-w-[1360px] gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Sticky Left Column */}
-        <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+        <div data-safe-zone className="min-w-0 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
           <span className="eyebrow-tag">03 / GIT LOG --JOURNEY</span>
 
           <h2 className="mt-4 font-display-condensed text-[clamp(2.4rem,5.5vw,4.35rem)] uppercase leading-[0.88] text-[#121210]">
@@ -82,7 +82,7 @@ export function Journey() {
         </div>
 
         {/* Right Column: Scroll-Progress Vertical Git-Log Timeline */}
-        <div ref={timelineRef} className="relative min-w-0 pl-7 sm:pl-10 lg:col-span-7">
+        <div ref={timelineRef} data-safe-zone className="relative min-w-0 pl-7 sm:pl-10 lg:col-span-7">
           {/* Base Grey Line */}
           <div
             className="absolute bottom-4 left-2.5 top-3 w-[2px] bg-[#121210]/14 sm:left-3"

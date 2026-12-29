@@ -22,7 +22,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -40,7 +40,7 @@ body {
 .grain-overlay {
   position: fixed;
   inset: 0;
-  z-index: 45;
+  z-index: 30;
   pointer-events: none;
   opacity: 0.32;
   mix-blend-mode: multiply;

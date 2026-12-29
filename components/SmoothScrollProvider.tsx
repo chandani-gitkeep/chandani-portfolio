@@ -80,9 +80,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     const targetEl = document.getElementById(id);
     if (!targetEl) return;
 
-    // If section is pinned by ScrollTrigger, jump cleanly to its trigger start
+    // If section is pinned by ScrollTrigger, jump cleanly to its trigger start;
+    // otherwise keep clear breathing room below the fixed navigation bar.
     const st = ScrollTrigger.getById(`${id}-pin`);
-    const targetY = st ? st.start : targetEl.getBoundingClientRect().top + window.scrollY;
+    const targetY = st
+      ? st.start
+      : Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 24);
 
     if (lenisRef.current) {
       lenisRef.current.scrollTo(targetY, { duration: 1.0 });

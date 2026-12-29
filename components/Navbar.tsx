@@ -52,7 +52,7 @@ export function Navbar() {
         aria-label="Primary Navigation"
         className="hidden h-14 items-center justify-center md:flex"
       >
-        <ul className="pointer-events-auto flex items-center gap-9 rounded-full bg-[#f2eee5]/80 px-5 py-1.5 backdrop-blur-sm">
+        <ul className="pointer-events-auto flex items-center gap-9 rounded-full border border-[#121210]/10 bg-[#f2eee5]/92 px-5 py-1.5 shadow-[0_6px_20px_-12px_rgba(18,18,16,0.22)] backdrop-blur-md">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
